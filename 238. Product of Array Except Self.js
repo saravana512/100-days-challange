@@ -41,7 +41,7 @@ var productExceptSelf = function (nums) {
     // Step 2: Calculate suffix products
     let suffix = 1;
 
-    for (let i = nums.length - 1; i >= 0; i--) {
+    for (let i = nums.length - 1; i >= 0; i--) 
         console.log(
             `Before updating result[${i}]:`,
             result[i],
