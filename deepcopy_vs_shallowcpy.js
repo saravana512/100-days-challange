@@ -7,18 +7,18 @@ const data = {
     },
 };
 
-// console.log(data);
+console.log(data);
 
 // This is direct refference
-// const data1 = data
+// const data1 = data;
 
 //This is shallow copy
 // Top level only change if the nested object is available it will direct refference in the parent object
-const data1 = { ...data };
+// const data1 = { ...data };
 
 //This is deep copy
 // const data1 = JSON.parse(JSON.stringify(data)); // New approach
-// const data1 = structuredClone(data); -- proper way of approach
+const data1 = structuredClone(data); // proper way of approach
 
 data1.name = "demo";
 data1.age = 24;
