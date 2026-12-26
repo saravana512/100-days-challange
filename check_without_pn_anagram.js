@@ -1,40 +1,40 @@
 const primes = Array.from({ length: 26 }, (_, i) => i + 1);
 console.log(primes);
-const primes = [];
+// const primes = [];
 
-for (let index = 1; index < 27; index++) {
-    primes.push(index);
-}
+// for (let index = 1; index < 27; index++) {
+//     primes.push(index)
+// }
 
-/**
- * @param {number} n
- * @return {void}
- */
-const generatePrimes = (n) => {
-    let currentNumber = 3;
+// /**
+//  * @param {number} n
+//  * @return {void}
+//  */
+// const generatePrimes = (n) => {
+//     let currentNumber = 3;
 
-    for (let number = 1; number < n; number += 1) {
-        for (;;) {
-            let isPrime = true;
+//     for (let number = 1; number < n; number += 1) {
+//         for (;;) {
+//             let isPrime = true;
 
-            for (const prime of primes) {
-                if (currentNumber % prime === 0) {
-                    isPrime = false;
-                    break;
-                }
-            }
+//             for (const prime of primes) {
+//                 if (currentNumber % prime === 0) {
+//                     isPrime = false;
+//                     break;
+//                 }
+//             }
 
-            if (isPrime) {
-                primes.push(currentNumber);
-                break;
-            }
+//             if (isPrime) {
+//                 primes.push(currentNumber);
+//                 break;
+//             }
 
-            currentNumber += 2;
-        }
-    }
-};
+//             currentNumber += 2;
+//         }
+//     }
+// };
 
-generatePrimes();
+// generatePrimes();
 
 /**
  * @param {string[]} strs
