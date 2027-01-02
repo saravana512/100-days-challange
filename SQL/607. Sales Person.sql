@@ -96,13 +96,44 @@
 
 
 
-
+-- Way 1: Using CTE and NOT IN
 
 -- Write your PostgreSQL query statement below
 with cte as (
     select sales_id from orders o
     inner join company c on c.com_id = o.com_id 
     where c.name = 'RED'
+      and o.sales_id is not null -- NULL in the subquery would make NOT IN reject nonmatches.
 ) 
 --select * from cte;
 select name from salesperson where sales_id not in (select sales_id from cte);
+
+-- Way 2: Using NOT EXISTS to check for a RED order for each salesperson
+select s.name
+from salesperson s
+where not exists (
+    select 1
+    from orders o
+    inner join company c on c.com_id = o.com_id
+    where o.sales_id = s.sales_id
+      and c.name = 'RED'
+);
+
+-- Way 3: Using LEFT JOIN to keep salespeople who have no match in the RED orders
+select s.name
+from salesperson s
+left join (
+    select o.sales_id
+    from orders o
+    inner join company c on c.com_id = o.com_id
+    where c.name = 'RED'
+) red_orders on red_orders.sales_id = s.sales_id
+where red_orders.sales_id is null;
+
+-- Way 4: Using GROUP BY and HAVING to keep salespeople with zero RED orders
+select s.name
+from salesperson s
+left join orders o on o.sales_id = s.sales_id
+left join company c on c.com_id = o.com_id and c.name = 'RED'
+group by s.sales_id, s.name
+having count(c.com_id) = 0;
